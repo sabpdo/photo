@@ -1,0 +1,100 @@
+.home-container {
+  text-align: center;
+  overflow-x: hidden; /* Prevent horizontal scrolling */
+  padding-bottom: 50px; /* Add spacing at the bottom for better visual balance */
+}
+
+.hero-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  gap: 2vh;
+}
+
+.hero-section h1 {
+  font-family: "Dancing Script", cursive;
+  font-size: 15vh;
+  margin: 0;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  background: linear-gradient(90deg, #ff758c, #ff7eb3);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: transform 0.3s ease;
+}
+
+
+.hero-section h1:hover {
+  transform: scale(1.05);
+}
+
+.hero-section h1:nth-child(1) {
+  background: linear-gradient(90deg, #ff758c, #ff7eb3);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-section h1:nth-child(2) {
+  background: linear-gradient(90deg, #61dafb, #3b82f6); 
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-section h1:nth-child(3) {
+  background: linear-gradient(90deg, #3b82f6, #6366f1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-section h1:nth-child(4) {
+  background: linear-gradient(90deg, #10b981, #22c55e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.carousel-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  margin-top: 50px;
+}/* Scroll Carousel */
+.scroll-carousel {
+  display: flex;
+  overflow-x: auto; /* Allow horizontal scrolling */
+  position: relative;
+  height: 50vh; /* Enough height to display content */
+  width: 100%; /* Full width */
+  margin-top: 50px; /* Space below the previous section */
+  scroll-snap-type: x mandatory; /* Enable snap scrolling for better UX */
+  box-sizing: border-box;
+}
+
+.carousel-item {
+  flex: 0 0 70%; /* Each item takes 70% of the viewport width */
+  margin: 0 15px; /* Add spacing between items */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.carousel-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.carousel-item h2 {
+  font-family: "Arial", sans-serif;
+  font-size: 2.5em;
+  color: white;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}

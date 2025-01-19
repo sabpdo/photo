@@ -1,0 +1,41 @@
+.carousel-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 80%; /* Adjust width as needed */
+  margin: 0 auto; /* Center the carousel */
+}
+
+.carousel-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.carousel-image img {
+  max-width: 100%; /* Ensure the image fits within the container */
+  height: auto; /* Maintain aspect ratio */
+  border-radius: 8px; /* Optional: rounded corners */
+}
+
+.carousel-button {
+  background: none;
+  border: none;
+  font-size: 2em; /* Adjust size as needed */
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: white; /* Change color as needed */
+  z-index: 1; /* Ensure buttons are above the image */
+}
+
+.carousel-button.left {
+  left: 10px; /* Position left button */
+}
+
+.carousel-button.right {
+  right: 10px; /* Position right button */
+} 
