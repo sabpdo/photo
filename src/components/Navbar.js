@@ -1,39 +1,41 @@
-import React, { useEffect } from 'react';
+import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import './Navbar.css';
 
 const Navbar = () => {
-  useEffect(() => {
-    const handleScroll = () => {
-      const header = document.querySelector('header');
-      if (window.scrollY > 50) {
-        header.classList.add('scrolled');
-      } else {
-        header.classList.remove('scrolled');
-      }
-    };
+  const [menuOpen, setMenuOpen] = useState(false);
 
-    window.addEventListener('scroll', handleScroll);
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, []);
+  const toggleMenu = () => {
+    setMenuOpen(!menuOpen);
+  };
 
   return (
-    <header>
-      <nav className="App-nav">
-        <NavLink to="/" className={({ isActive }) => (isActive ? 'active' : '')}>
-          Home
-        </NavLink>
-        <NavLink to="/about" className={({ isActive }) => (isActive ? 'active' : '')}>
-          About Me
-        </NavLink>
-        <NavLink to="/architecture" className={({ isActive }) => (isActive ? 'active' : '')}>
-          Architecture
-        </NavLink>
-      </nav>
-    </header>
+    <>
+      <button className="menu-button" onClick={toggleMenu}>
+        Menu
+      </button>
+
+      {/* Full-screen menu overlay */}
+      <div className={`menu-overlay ${menuOpen ? 'open' : ''}`}>
+        <button className="close-button" onClick={toggleMenu}>
+          Close
+        </button>
+        <nav className="menu-links">
+          <NavLink to="/" onClick={toggleMenu}>
+            Home
+          </NavLink>
+          <NavLink to="/about" onClick={toggleMenu}>
+            About Us
+          </NavLink>
+          <NavLink to="/portfolio" onClick={toggleMenu}>
+            Portfolio
+          </NavLink>
+          <NavLink to="/contact" onClick={toggleMenu}>
+            Contact
+          </NavLink>
+        </nav>
+      </div>
+    </>
   );
 };
 

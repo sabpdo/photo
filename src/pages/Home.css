@@ -1,100 +1,82 @@
-.home-container {
-  text-align: center;
-  overflow-x: hidden; /* Prevent horizontal scrolling */
-  padding-bottom: 50px; /* Add spacing at the bottom for better visual balance */
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Arial', sans-serif;
 }
 
-.hero-section {
+/* Loading screen styles */
+.loading-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: white;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  height: 100vh;
-  gap: 2vh;
-}
-
-.hero-section h1 {
-  font-family: "Dancing Script", cursive;
-  font-size: 15vh;
-  margin: 0;
-  line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  background: linear-gradient(90deg, #ff758c, #ff7eb3);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  transition: transform 0.3s ease;
-}
-
-
-.hero-section h1:hover {
-  transform: scale(1.05);
-}
-
-.hero-section h1:nth-child(1) {
-  background: linear-gradient(90deg, #ff758c, #ff7eb3);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.hero-section h1:nth-child(2) {
-  background: linear-gradient(90deg, #61dafb, #3b82f6); 
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.hero-section h1:nth-child(3) {
-  background: linear-gradient(90deg, #3b82f6, #6366f1);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.hero-section h1:nth-child(4) {
-  background: linear-gradient(90deg, #10b981, #22c55e);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.carousel-container {
-  display: flex;
   justify-content: center;
-  align-items: center;
-  position: relative;
-  transition: opacity 0.5s ease, transform 0.5s ease;
-  margin-top: 50px;
-}/* Scroll Carousel */
-.scroll-carousel {
-  display: flex;
-  overflow-x: auto; /* Allow horizontal scrolling */
-  position: relative;
-  height: 50vh; /* Enough height to display content */
-  width: 100%; /* Full width */
-  margin-top: 50px; /* Space below the previous section */
-  scroll-snap-type: x mandatory; /* Enable snap scrolling for better UX */
-  box-sizing: border-box;
+  z-index: 1000;
 }
 
-.carousel-item {
-  flex: 0 0 70%; /* Each item takes 70% of the viewport width */
-  margin: 0 15px; /* Add spacing between items */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-}
-
-.carousel-item:hover {
-  transform: scale(1.05);
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
-}
-
-.carousel-item h2 {
-  font-family: "Arial", sans-serif;
-  font-size: 2.5em;
-  color: white;
-  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+.loading-text {
   text-align: center;
+}
+
+.loading-text .top-text {
+  font-size: 5rem; 
+  font-weight: bold;
+  margin-bottom: 1rem;
+  font-family: 'Helvetica Neue', sans-serif; 
+}
+
+.loading-text .bottom-text {
+  font-size: 1.5rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-top: 0.5rem;
+  font-family: 'Helvetica Neue', sans-serif;
+}
+
+.loading-progress {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  font-size: 1.2rem;
+  color: black;
+}
+
+/* Main page container */
+.home-container {
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+/* Fullscreen background image */
+.background-image {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('../images/architecture/What-Is-a-Template.jpg') no-repeat center center/cover;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+
+.menu-text {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+  margin: 2rem;
+}
+
+/* Carousel container */
+.carousel-container {
+  position: relative;
+  z-index: 2;
 }

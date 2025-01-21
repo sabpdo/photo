@@ -1,59 +1,56 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './Home.css';
 import ImageCarousel from '../components/ImageCarousel';
 import { loadArchitectureImages } from '../loadImages';
 
-gsap.registerPlugin(ScrollTrigger);
-
-const sections = [
-  { name: 'About Me', link: '/about', color: '#ff7eb3' },
-  { name: 'Architecture', link: '/architecture', color: '#61dafb' },
-  { name: 'About', link: '/about', color: '#22c55e' },
-];
-
 const Home = () => {
-  const linesRef = useRef([]);
+  const [loading, setLoading] = useState(true);
+  const [progress, setProgress] = useState(0);
   const carouselRef = useRef();
-  const scrollCarouselRef = useRef();
 
   useEffect(() => {
-    // Existing animation for hero section and carousel
-    const timeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: '.hero-section',
-        start: 'top top',
-        end: 'bottom center',
-        scrub: true,
-      },
-    });
+    const interval = setInterval(() => {
+      setProgress((prev) => {
+        if (prev < 100) return prev + 2; // Faster progress
+        clearInterval(interval);
+        return 100;
+      });
+    }, 1); // Faster updates
 
-    timeline
-      .to(linesRef.current[0], { x: '-100vw', duration: 1 })
-      .to(linesRef.current[1], { x: '100vw', duration: 1 }, '<')
-      .to(linesRef.current[2], { x: '-100vw', duration: 1 }, '<')
-      .to(linesRef.current[3], { x: '100vw', duration: 1 }, '<')
-      .to(carouselRef.current, { opacity: 1, y: 0, duration: 1 }, '<')
-      .to(scrollCarouselRef.current, { opacity: 1, y: 0, duration: 1 }, '<');
+    if (progress === 100) {
+      const timeline = gsap.timeline();
+      timeline
+        .to(".loading-container", {
+          opacity: 0,
+          duration: 0.8, // Faster fade-out
+          delay: 0.2,    // Minimal delay
+          onComplete: () => setLoading(false),
+        })
+        
+    }
+  }, [progress]);
 
-   
-    }, []);
+  if (loading) {
+    return (
+      <div className="loading-container">
+        <div className="loading-text">
+          <div className="top-text">SABRINA DO</div>
+          <div className="bottom-text">PHOTOGRAPHY</div>
+        </div>
+        <div className="loading-progress">{progress}%</div>
+      </div>
+    );
+  }
 
   return (
     <div className="home-container">
-      <div className="hero-section">
-        <h1 ref={(el) => (linesRef.current[0] = el)}>Sabrina</h1>
-        <h1 ref={(el) => (linesRef.current[1] = el)}>Do</h1>
-        <h1 ref={(el) => (linesRef.current[2] = el)}>Photography</h1>
-        <h1 ref={(el) => (linesRef.current[3] = el)}>Portfolio</h1>
+      <div className="background-image">
+        <div className="menu-text">Menu</div>
       </div>
-
       <div className="carousel-container" ref={carouselRef}>
         <ImageCarousel images={loadArchitectureImages()} />
       </div>
-
-      
     </div>
   );
 };
