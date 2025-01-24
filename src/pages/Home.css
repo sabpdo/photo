@@ -7,7 +7,6 @@ body, html {
   font-family: 'Arial', sans-serif;
 }
 
-/* Loading screen styles */
 .loading-container {
   position: fixed;
   top: 0;
@@ -49,33 +48,11 @@ body, html {
   color: black;
 }
 
-/* Main page container */
 .home-container {
   opacity: 0;
   transition: opacity 1s ease-in-out;
 }
 
-/* Fullscreen background image */
-.background-image {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: url('../images/architecture/What-Is-a-Template.jpg') no-repeat center center/cover;
-  display: flex;
-  justify-content: flex-end;
-  align-items: flex-start;
-}
-
-.menu-text {
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: white;
-  margin: 2rem;
-}
-
-/* Carousel container */
 .carousel-container {
   position: relative;
   z-index: 2;

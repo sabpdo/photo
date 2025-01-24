@@ -11,28 +11,26 @@ const Navbar = () => {
 
   return (
     <>
-      <button className="menu-button" onClick={toggleMenu}>
+      <div className={`menu-text ${menuOpen ? 'open' : ''}`} onClick={toggleMenu}>
         Menu
-      </button>
+      </div>
 
       {/* Full-screen menu overlay */}
       <div className={`menu-overlay ${menuOpen ? 'open' : ''}`}>
-        <button className="close-button" onClick={toggleMenu}>
-          Close
-        </button>
+        <div className="header">
+          <NavLink to="/" className="logo" onClick={toggleMenu}>
+            Sabrina Do Photography
+          </NavLink>
+        </div>
         <nav className="menu-links">
-          <NavLink to="/" onClick={toggleMenu}>
-            Home
-          </NavLink>
-          <NavLink to="/about" onClick={toggleMenu}>
-            About Us
-          </NavLink>
-          <NavLink to="/portfolio" onClick={toggleMenu}>
-            Portfolio
-          </NavLink>
-          <NavLink to="/contact" onClick={toggleMenu}>
-            Contact
-          </NavLink>
+          <div className="menu-links-container">
+            <NavLink to="/portfolio" className="portfolio-link" onClick={toggleMenu}>
+              Portfolio
+            </NavLink>
+            <NavLink to="/about" className="about-link" onClick={toggleMenu}>
+              About Me
+            </NavLink>
+          </div>
         </nav>
       </div>
     </>

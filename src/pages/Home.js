@@ -45,9 +45,6 @@ const Home = () => {
 
   return (
     <div className="home-container">
-      <div className="background-image">
-        <div className="menu-text">Menu</div>
-      </div>
       <div className="carousel-container" ref={carouselRef}>
         <ImageCarousel images={loadArchitectureImages()} />
       </div>
