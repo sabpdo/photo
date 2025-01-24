@@ -15,11 +15,10 @@ const Navbar = () => {
         Menu
       </div>
 
-      {/* Full-screen menu overlay */}
       <div className={`menu-overlay ${menuOpen ? 'open' : ''}`}>
         <div className="header">
           <NavLink to="/" className="logo" onClick={toggleMenu}>
-            Sabrina Do Photography
+            Sabrina Do Photo
           </NavLink>
         </div>
         <nav className="menu-links">

@@ -1,30 +1,27 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { gsap } from 'gsap';
 import './Home.css';
-import ImageCarousel from '../components/ImageCarousel';
-import { loadArchitectureImages } from '../loadImages';
 
 const Home = () => {
   const [loading, setLoading] = useState(true);
   const [progress, setProgress] = useState(0);
-  const carouselRef = useRef();
 
   useEffect(() => {
     const interval = setInterval(() => {
       setProgress((prev) => {
-        if (prev < 100) return prev + 2; // Faster progress
+        if (prev < 100) return prev + 2; 
         clearInterval(interval);
         return 100;
       });
-    }, 1); // Faster updates
+    }, 1);
 
     if (progress === 100) {
       const timeline = gsap.timeline();
       timeline
         .to(".loading-container", {
           opacity: 0,
-          duration: 0.8, // Faster fade-out
-          delay: 0.2,    // Minimal delay
+          duration: 0.8,
+          delay: 0.2,
           onComplete: () => setLoading(false),
         })
         
@@ -45,9 +42,6 @@ const Home = () => {
 
   return (
     <div className="home-container">
-      <div className="carousel-container" ref={carouselRef}>
-        <ImageCarousel images={loadArchitectureImages()} />
-      </div>
     </div>
   );
 };
