@@ -27,7 +27,7 @@ const Architecture = () => {
             className="grid-item"
             onClick={() => openCarousel(index)}
           >
-            <img src={image} alt={`Architecture ${index + 1}`} />
+            <img src={image} alt="Architecture" />
           </div>
         ))}
       </div>
