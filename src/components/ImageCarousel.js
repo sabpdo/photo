@@ -22,7 +22,7 @@ const ImageCarousel = ({ images, startingIndex = 0 }) => {
         ❮
       </button>
       <div className="carousel-image">
-        <img src={images[currentIndex]} alt={`Image ${currentIndex + 1}`} />
+        <img src={images[currentIndex]} alt={`Carousel slide ${currentIndex + 1}`} />
       </div>
       <button className="carousel-button right" onClick={nextImage}>
         ❯
