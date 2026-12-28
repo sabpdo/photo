@@ -12,6 +12,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<AboutMe />} />
+          <Route path="/portfolio" element={<Architecture />} />
           <Route path="/architecture" element={<Architecture />} />
         </Routes>
       </div>
